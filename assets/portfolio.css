@@ -149,7 +149,11 @@
   content: "";
 }
 
-.contact { padding-bottom: clamp(24px, 4.2vw, 60px) }
+.contact-copyright {
+  margin: clamp(8px, calc(4.2vw - 16px), 44px) 0 0;
+  color: var(--muted);
+  font: 400 12px/16px var(--sans);
+}
 
 .contact-panel {
   display: flex;
