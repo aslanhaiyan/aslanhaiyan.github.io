@@ -1,0 +1,191 @@
+html.peek-open, html.peek-open body { overflow: hidden; overscroll-behavior: none }
+
+.peek {
+  width: min(940px, calc(100% - 40px));
+  height: min(87dvh, 900px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e9f1ff38;
+  border-radius: 23px;
+  color: #f6f3ed;
+  background: linear-gradient(165deg, #ffffff16, transparent 54%), #121e3299;
+  backdrop-filter: blur(24px) saturate(125%);
+  -webkit-backdrop-filter: blur(24px) saturate(125%);
+  box-shadow: inset 0 1px 0 #f2f7ff32, 0 32px 94px #02061083, 0 3px 14px #08101b84;
+  opacity: 0;
+  transform: translateY(17px) scale(.976);
+  transition: opacity .25s var(--ease), transform .35s var(--ease);
+}
+
+.peek.is-visible { opacity: 1; transform: none }
+
+.peek::backdrop {
+  background: #060b16a8;
+  backdrop-filter: blur(9px) saturate(78%);
+  opacity: 0;
+  transition: opacity .28s var(--ease);
+}
+
+.peek.is-visible::backdrop { opacity: 1 }
+.peek :focus-visible { outline-color: #e8f2ff; outline-offset: 2px }
+
+.peek-window { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto }
+.peek-bar, .peek-tools {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 3px 8px 3px 13px;
+  background: linear-gradient(165deg, #edf5ff12, transparent 76%), #18263830;
+}
+.peek-bar { justify-content: space-between; box-shadow: inset 0 -1px 0 #e3edff1c }
+
+.peek-bar h2 {
+  margin: 0;
+  font: 420 clamp(16px, 2vw, 22px)/1.12 var(--serif);
+  letter-spacing: -.012em;
+}
+
+.peek-close, .peek-zoom button, .peek-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-height: 42px;
+  min-width: 42px;
+  border: 1px solid #dfedff28;
+  border-radius: 99px;
+  color: inherit;
+  background: #e3eeff0d;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .2s, border-color .2s;
+}
+
+.peek-close { font-size: 24px; line-height: 1 }
+.peek :is(button:not(:disabled), a):hover { border-color: #dfedff65; background: #e3eeff24 }
+.peek-document {
+  display: block;
+  min-width: 0;
+  overflow: auto;
+  padding: 6px;
+  background: radial-gradient(115% 83% at 46% 0%, #63799117, transparent 78%), #111a2633;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable both-edges;
+  scrollbar-color: #8898af #293448;
+  outline-offset: -3px;
+}
+
+.peek-document:focus-visible { outline-offset: -3px }
+.peek-pages { display: grid; justify-items: center; gap: 11px; width: max-content; min-width: 100% }
+.peek-pages:not(:empty) { min-height: 100%; align-content: center }
+.peek-status { margin: 20px 0; color: #d9e3f1; font-size: 14px; text-align: center }
+.peek-status:empty { display: none }
+.peek-page { position: relative; background: #fff; color: #111; box-shadow: 0 6px 18px #02061045 }
+.peek-page canvas, .peek-page img { display: block; width: 100%; height: auto }
+
+.peek[data-locked] .peek-window { grid-template-rows: auto minmax(0, 1fr) }
+.peek[data-locked] .peek-document { display: flex; flex-direction: column; align-items: center; justify-content: safe center }
+.peek[data-locked] .peek-pages:empty, .peek-tools[hidden] { display: none }
+
+.peek-unlock {
+  width: min(100%, 416px);
+  flex-shrink: 0;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid #dceaff38;
+  border-radius: 20px;
+  background: linear-gradient(146deg, #e5efff0e, transparent 68%), #1b2638;
+  box-shadow: inset 0 1px 0 #e6f1ff18, 0 18px 46px -24px #050b15b3;
+}
+
+.peek-unlock h3 {
+  margin: 0 0 18px;
+  font: 415 clamp(27px, 4vw, 35px)/1.05 var(--serif);
+  letter-spacing: -.025em;
+}
+
+.peek-unlock label { display: block; margin-bottom: 7px; color: #e2eaf5; font-size: 13px }
+.peek-unlock-fields { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px }
+
+.peek-unlock input, .peek-unlock button {
+  min-height: 44px;
+  border: 1px solid #e2edff45;
+  color: inherit;
+}
+
+.peek-unlock input {
+  width: 100%;
+  border-radius: 10px;
+  padding-inline: 11px;
+  background: #0c1526a3;
+  font: inherit;
+  font-size: 16px;
+}
+
+.peek-unlock button {
+  padding-inline: 15px;
+  border-radius: 99px;
+  background: #dce9fb16;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.peek-unlock button:disabled { cursor: wait; opacity: .55 }
+.peek-unlock [aria-invalid="true"] { border-color: #efbca5 }
+.peek-unlock p { margin: 10px 0 0; color: #efcbbb; font-size: 13px; line-height: 1.35 }
+.peek-unlock p:empty { display: none }
+
+/* Text-layer positioning follows the Apache-2.0 PDF.js viewer styles. */
+.peek-page .textLayer {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  color-scheme: only light;
+  line-height: 1;
+  text-size-adjust: none;
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+
+.peek-page .textLayer :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+}
+
+.peek-page .textLayer > :not(.markedContent), .peek-page .textLayer .markedContent span:not(.markedContent) {
+  --font-height: 0;
+  --scale-x: 1;
+  --rotate: 0deg;
+  font-size: calc(var(--text-scale-factor) * var(--font-height));
+  transform: rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv));
+}
+
+.peek-page .textLayer .markedContent { display: contents }
+.peek-page .textLayer span[role="img"] { user-select: none; cursor: default }
+.peek-page .textLayer ::selection { background: #3579e259 }
+
+.peek-tools { flex-wrap: wrap; gap: 5px 12px; color: inherit; border-top: 1px solid #eef5ff1b }
+.peek-zoom { display: flex; align-items: center; gap: 4px }
+.peek-zoom button { font-size: 14px }
+.peek-zoom button:disabled { color: #a6b1c1; background: transparent; cursor: default }
+.peek-zoom button:is([data-zoom="out"], [data-zoom="in"]) { font-size: 19px; line-height: 1 }
+.peek-notice { flex: 1 1 165px; margin: 0; font-size: 12px; line-height: 1.3; color: #c9d6e7 }
+.peek-download { gap: 7px; margin-left: auto; padding: 0 11px; font-size: 13px; white-space: nowrap }
+
+@media (max-width: 700px) {
+  .peek { width: calc(100% - 24px); height: min(89dvh, 900px); border-radius: 20px }
+  .peek-document { padding: 5px }
+}
+
+@media (max-width: 560px) {
+  .peek { width: calc(100% - 16px); height: min(81dvh, calc(82vw + 150px)); border-radius: 18px }
+  .peek-bar, .peek-tools { padding: 3px 5px 3px 9px }
+  .peek-document { padding: 4px }
+  .peek-close, .peek-zoom button, .peek-download { min-height: 44px; min-width: 44px }
+  .peek-notice { flex-basis: 100%; order: 1 }
+}
