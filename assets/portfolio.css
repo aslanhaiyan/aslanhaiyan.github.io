@@ -109,24 +109,79 @@
 .assessment p { margin: 0; max-width: 43ch; color: var(--muted); font-size: 18px }
 .assessment + .assessment { border-top: 1px solid #2b24161a }
 
-#skills .resume-layout { align-items: center }
+#skills { padding-block: clamp(62px, 7.65vw, 98px) clamp(60px, 7.5vw, 96px) }
+#skills-heading { margin-bottom: clamp(36px, 4.22vw, 54px) }
 
-.resume-document {
+#skills .resume-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 20px;
-  padding-block: 23px;
-  border-block: 1px solid color-mix(in srgb, var(--ink) 17%, transparent);
+  grid-template-columns: minmax(0, 638fr) minmax(310px, 410fr);
+  align-items: start;
+  gap: clamp(36px, 5.625vw, 72px);
 }
 
-.resume-document h3 {
-  margin: 0 0 5px;
+#skills .technical-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px clamp(24px, 2.8125vw, 36px);
+}
+
+#skills .technical-skills h3 {
+  margin: 0 0 8px;
+  font: 400 26px/1.12 var(--serif);
+  letter-spacing: -.023em;
+}
+
+#skills .technical-skills p { max-width: 294px; font-size: 16px; line-height: 1.5 }
+
+#skills .resume-document {
+  padding: 29px clamp(22px, 2.265625vw, 29px) 27px;
+  border-radius: 26px;
+  background-color: #e9e8e4b8;
+  box-shadow: inset 0 1px 0 #ffffffd6, 0 10px 24px -14px #35271e1a;
+}
+
+#skills .resume-document h3 {
+  margin: 0 0 10px;
   font: 410 clamp(23px, 2.7vw, 35px)/1.12 var(--serif);
   letter-spacing: -.023em;
 }
 
-.resume-document p { font-size: 14px }
+#skills .resume-document p { font-size: 14px; line-height: 1.5 }
+
+#skills .resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+#skills .resume-actions .button {
+  min-height: 46px;
+  padding-inline: 13px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+#skills .resume-actions .button-primary { min-width: 138px }
+#skills .resume-actions .button-outline { background: #ffffff60 }
+
+@media (max-width: 900px) {
+  #skills .resume-layout { grid-template-columns: minmax(0, 1fr); gap: 30px }
+  #skills .resume-document { width: min(100%, 410px) }
+}
+
+@media (max-width: 560px) {
+  #skills .technical-skills { grid-template-columns: minmax(0, 1fr); gap: 20px }
+  #skills .technical-skills p { max-width: none }
+  #skills .resume-document { padding: 22px }
+  #skills .resume-document h3 { font-size: 29px }
+  #skills .resume-actions { margin-top: 22px }
+}
+
+@media (max-width: 370px) {
+  #skills .resume-actions .button { min-width: 0; padding-inline: 10px }
+}
+
 .resume-unlock { min-height: 44px }
 
 .resume-lock {

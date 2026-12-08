@@ -142,23 +142,23 @@
   <header class="nav glass">
     <a class="identity" href="#home">Aslan Haiyan</a>
     <nav aria-label="Main navigation"><ul class="nav-list">
-      <li><a href="#about" data-link="about">Profile</a></li>
-      <li><a href="#education" data-link="education">Education</a></li>
-      <li><a href="#experience" data-link="experience">Experience</a></li>
-      <li><a href="#projects" data-link="projects">Work Samples</a></li>
+      <li><a href="#about" data-link="about">About Me</a></li>
+      <li><a href="#education" data-link="education">Education &amp; Credentials</a></li>
+      <li><a href="#experience" data-link="experience">Professional Experience</a></li>
+      <li><a href="#projects" data-link="projects">Featured Projects</a></li>
     </ul></nav>
     <div class="nav-actions">
-      <a class="button button-primary nav-resume" href="#skills" data-link="skills">Résumé</a>
+      <a class="button button-primary nav-resume" href="#skills" data-link="skills" aria-label="Technical Skills &amp; Résumé">Skills &amp; Résumé</a>
       <button class="button button-outline menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-navigation">Menu</button>
     </div>
   </header>
   <nav class="mobile-links glass" id="mobile-navigation" aria-label="Mobile navigation">
     <a href="#home" data-link="home">Home</a>
-    <a href="#about" data-link="about">Profile</a>
-    <a href="#education" data-link="education">Education &amp; Acknowledgements</a>
-    <a href="#experience" data-link="experience">Experience</a>
-    <a href="#projects" data-link="projects">Work Samples</a>
-    <a href="#skills" data-link="skills">Skills (Resume)</a>
+    <a href="#about" data-link="about">About Me</a>
+    <a href="#education" data-link="education">Education &amp; Credentials</a>
+    <a href="#experience" data-link="experience">Professional Experience</a>
+    <a href="#projects" data-link="projects">Featured Projects</a>
+    <a href="#skills" data-link="skills">Technical Skills &amp; Résumé</a>
   </nav>
   <main id="main">
     <section class="hero" id="home" data-scene="home" data-bg="#F1EBE0" data-light="#FFFCF5" data-depth="0">
@@ -181,7 +181,7 @@
     <section class="about" id="about" aria-labelledby="profile-heading" data-scene="about" data-bg="#F1EBE0" data-light="#FFFCF5" data-depth="0">
       <div class="container">
         <div class="about-layout">
-          <h2 id="profile-heading">Profile<span class="visually-hidden"> Section</span></h2>
+          <h2 id="profile-heading">About Me<span class="visually-hidden"> Section</span></h2>
           <div class="biography">
             <p>I come from a background in finance, banking and technical support. I earned my Bachelor of Commerce in Finance from Humber College in 2019 and completed my co-op training at Bank Aljazira. I later joined TD Canada Trust as an EasyLine Specialist before moving to the Digital Tech department a year later. In this role, I supported the bank’s digital services, from online banking to digital wallets such as Apple Pay and Google Pay. My responsibilities extended beyond resolving technical issues. I also documented complex cases, escalated issues when needed and collaborated with other teams to ensure effective resolution.</p>
             <p>I am currently studying Cloud Computing Technologies at George Brown Polytechnic. Through my courses and labs, I have gained hands-on experience with VMware virtualization, Linux, Networking, Windows Server and Microsoft 365, learning how to configure and administer different systems. Building on my technical support experience at TD, I aim to further develop my technical skills and pursue a career in cloud administration or engineering.</p>
@@ -192,7 +192,7 @@
     <section class="education-story" id="education" aria-labelledby="education-heading">
       <div class="education-intro" data-scene="education" data-bg="#101b2b" data-light="#344b66" data-depth="1">
         <div class="container">
-          <h2 id="education-heading"><span>Education &amp; </span>Acknowledgements<span class="visually-hidden"> Section</span></h2>
+          <h2 id="education-heading"><span>Education &amp; </span>Credentials<span class="visually-hidden"> Section</span></h2>
           <p>From finance to cloud computing, with professional certifications in cloud and cybersecurity.</p>
         </div>
       </div>
@@ -293,7 +293,7 @@
     </section>
     <section id="experience" aria-labelledby="experience-heading">
       <div class="experience-intro" data-scene="experience" data-bg="#141C19" data-light="#2B3B34" data-depth="1">
-        <div class="container"><h2 id="experience-heading">Experience</h2><p>Professional experience across technical support, digital banking, sales and trade finance.</p></div>
+        <div class="container"><h2 id="experience-heading">Professional Experience</h2><p>Professional experience across technical support, digital banking, sales and trade finance.</p></div>
       </div>
       <div class="container experience-layout">
         <nav class="journey" aria-label="Experience timeline">
@@ -356,7 +356,7 @@
     </section>
     <section class="assessment" id="projects" aria-labelledby="samples-heading" data-scene="projects" data-bg="#F1EBE0" data-light="#FFFCF5" data-depth="0">
       <div class="container about-layout work-samples-layout">
-        <h2 id="samples-heading">Work Samples<span class="visually-hidden"> Section</span></h2>
+        <h2 id="samples-heading">Featured Projects<span class="visually-hidden"> Section</span></h2>
         <figure class="work-sample">
           <a class="work-sample-stage" href="assets/documents/Windows-Server-Infrastructure-and-Security-Final.pdf"
              data-document-preview="windows-server-title" data-fallback="assets/images/windows-server-page-1.webp"
@@ -383,17 +383,36 @@
       </div>
     </section>
     <section class="assessment" id="skills" aria-labelledby="skills-heading" data-scene="skills" data-bg="#F1EBE0" data-light="#FFFCF5" data-depth="0">
-      <div class="container about-layout resume-layout">
-        <h2 id="skills-heading">Skills (Resume)<span class="visually-hidden"> Section</span></h2>
-        <div class="resume-document">
-          <div>
-            <h3 id="resume-title">Cloud Computing Technologies Résumé</h3>
-            <p>Password-protected PDF</p>
+      <div class="container">
+        <h2 id="skills-heading">Technical Skills &amp; Résumé<span class="visually-hidden"> Section</span></h2>
+        <div class="resume-layout">
+          <div class="technical-skills">
+            <div>
+              <h3>Cloud &amp; Identity</h3>
+              <p>Azure Fundamentals (AZ-900), Microsoft 365, Microsoft Entra ID, and user and group management.</p>
+            </div>
+            <div>
+              <h3>Infrastructure &amp; Networking</h3>
+              <p>Windows Server, AD DS, Group Policy, DHCP, DNS, and firewall configuration.</p>
+            </div>
+            <div>
+              <h3>Virtualization &amp; Storage</h3>
+              <p>VMware Workstation Pro, Hyper-V with Replica, Storage Spaces, and iSCSI.</p>
+            </div>
+            <div>
+              <h3>Systems &amp; Scripting</h3>
+              <p>Windows 10/11, Linux command line and file permissions, PowerShell, and Bash.</p>
+            </div>
           </div>
-          <a class="button button-outline action-button resume-unlock" href="assets/documents/aslan-haiyan-resume.pdf"
-             data-document-preview="resume-title" data-protected-pdf data-unlock-title="Unlock résumé" aria-haspopup="dialog" aria-controls="certificate-peek">
-            <span class="action-button-content"><span class="resume-lock" aria-hidden="true"></span>Unlock</span>
-          </a>
+          <div class="resume-document glass">
+            <h3 id="resume-title">Professional Résumé</h3>
+            <p>PDF · 2 pages</p>
+            <div class="resume-actions">
+              <a class="button button-primary" href="assets/documents/aslan-haiyan-resume.pdf"
+                 data-document-preview="resume-title" aria-haspopup="dialog" aria-controls="certificate-peek">View résumé</a>
+              <a class="button button-outline" href="assets/documents/aslan-haiyan-resume.pdf" download>Download PDF</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
